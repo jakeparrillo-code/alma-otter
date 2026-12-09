@@ -84,12 +84,61 @@
       font-size: clamp(1.05rem, 3.8vw, 1.2rem);
       font-weight: 500;
       color: var(--navy);
+      margin-bottom: 1.5rem;
+    }
+
+    .why-btn {
+      background-color: var(--navy);
+      color: #ffffff;
+      border: 2px solid var(--navy);
+      border-radius: 999px;
+      padding: 0.6rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .why-btn:hover {
+      background-color: var(--orange);
+      border-color: var(--orange);
+    }
+
+    .why-btn:active {
+      transform: scale(0.97);
+    }
+
+    .why-box {
+      min-height: 3.6rem;
+      max-width: 460px;
+      margin-top: 1rem;
+      padding: 0 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .why-text {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--navy);
+      background-color: rgba(19, 41, 75, 0.06);
+      border-left: 3px solid var(--orange);
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      text-align: left;
+    }
+
+    .why-text:empty {
+      display: none;
     }
 
     footer {
       width: 100%;
       max-width: 500px;
-      margin-top: 2.5rem;
+      margin-top: 2rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -130,15 +179,65 @@
     <h1>Alma Otter is Inevitable.</h1>
     <p class="subhead">Mid-century varsity energy. Semi-aquatic grit.</p>
     <p class="standing">Zero official standing.</p>
+
+    <button type="button" class="why-btn" id="whyBtn">Why?</button>
+    <div class="why-box" aria-live="polite">
+      <p class="why-text" id="whyText"></p>
+    </div>
   </main>
 
   <footer>
     <p class="disclaimer">
       Unofficial fan art created for personal enjoyment. <a href="https://www.reddit.com/r/CFB/comments/aw05ax/illinois_moves_forward_to_make_alma_otter_their/">Alma Otter was someone else's idea years ago</a>.  Not affiliated with, endorsed by, or sponsored by the University of Illinois, and there's nothing for sale. Would we love for this to actually happen? Obviously. All respect to the Kingfisher crowd, too. But, the Otter is funny and, frankly...just better.
-    </p>
+ </p>
     <p class="promo">
       Need a two-minute distraction? Play <a href="https://alrightrankthese.com/">Alright, Rank These</a> - the daily ranking game.
     </p>
   </footer>
+
+  <script>
+    const reasons = [
+      "He dated Goldy Gopher’s wife in college. Goldy still hasn't gotten over it.",
+      "He is the sole beneficiary of Herky the Hawk’s life insurance policy.",
+      "He lent Bucky Badger forty bucks in 1994 and refuses to bring it up, which somehow bothers Bucky more.",
+      "Brutus Buckeye is legally required to cross the street when he sees him coming.",
+      "He taught Sparty how to parallel park a manual transmission.",
+      "Purdue Pete doesn't blink because he’s still waiting for Alma Otter to blink first.",
+      "He’s the guy Willie the Wildcat calls when he gets locked out of his apartment.",
+      "Lil' Red owes him a favor from a three-day layover in Omaha and they both know it.",
+      "Testudo the Terrapin still asks him for permission before crossing Route 1.",
+      "The Nittany Lion refuses to sit at the same end of the bar after what happened in State College.",
+      "He co-signed the lease on the Rutgers Scarlet Knight’s first apartment.",
+      "The Oregon Duck still buys him coffee every time they run into each other in Eugene.",
+      "Harry the Husky only barks when Alma Otter tells him the coast is clear.",
+      "Traveler refuses to gallop onto the field until Alma Otter gives him the nod.",
+      "Joe Bruin still owes him for covering a Saturday shift in Westwood."
+    ];
+
+    let deck = [];
+    let lastShown = "";
+
+    const btn = document.getElementById("whyBtn");
+    const out = document.getElementById("whyText");
+
+    function nextReason() {
+      if (deck.length === 0) {
+        deck = [...reasons];
+        for (let i = deck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [deck[i], deck[j]] = [deck[j], deck[i]];
+        }
+        if (deck[deck.length - 1] === lastShown && deck.length > 1) {
+          [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
+        }
+      }
+      const pick = deck.pop();
+      lastShown = pick;
+      out.textContent = pick;
+      btn.textContent = "Why else?";
+    }
+
+    btn.addEventListener("click", nextReason);
+  </script>
 </body>
 </html>
