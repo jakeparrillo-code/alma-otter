@@ -69,22 +69,7 @@
       letter-spacing: -0.02em;
       line-height: 1.12;
       color: var(--navy);
-      margin-bottom: 0.85rem;
-    }
-
-    .subhead {
-      font-size: clamp(1.05rem, 3.8vw, 1.2rem);
-      font-weight: 500;
-      line-height: 1.45;
-      color: var(--navy);
-      margin-bottom: 0.35rem;
-    }
-
-    .standing {
-      font-size: clamp(1.05rem, 3.8vw, 1.2rem);
-      font-weight: 500;
-      color: var(--navy);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.15rem;
     }
 
     .why-btn {
@@ -163,6 +148,21 @@
       transform: scale(0.97);
     }
 
+    .subhead {
+      font-size: clamp(1.05rem, 3.8vw, 1.2rem);
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--navy);
+      margin-top: 1.5rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .standing {
+      font-size: clamp(1.05rem, 3.8vw, 1.2rem);
+      font-weight: 500;
+      color: var(--navy);
+    }
+
     footer {
       width: 100%;
       max-width: 500px;
@@ -205,8 +205,6 @@
       <img src="alma-otter.png" alt="Retro illustration of Alma Otter wearing a white sailor hat and navy varsity sweater" />
     </div>
     <h1>Alma Otter is Inevitable.</h1>
-    <p class="subhead">Mid-century varsity energy. Semi-aquatic grit.</p>
-    <p class="standing">Zero official standing.</p>
 
     <button type="button" class="why-btn" id="whyBtn">Why?</button>
 
@@ -214,14 +212,17 @@
       <p class="why-text" id="whyText"></p>
       <a class="share-btn" id="shareBtn" href="sms:?&body=Alma%20Otter%20is%20inevitable.%20https%3A%2F%2Fjakeparrillo-code.github.io%2Falma-otter%2F">Hit up the group chat</a>
     </div>
+
+    <p class="subhead">Mid-century varsity energy. Semi-aquatic grit.</p>
+    <p class="standing">Zero official standing.</p>
   </main>
 
   <footer>
     <p class="disclaimer">
-      Unofficial fan art created for personal enjoyment. <a href="https://www.reddit.com/r/CFB/comments/aw05ax/illinois_moves_forward_to_make_alma_otter_their/">Alma Otter was someone else's idea years ago</a>.  Not affiliated with, endorsed by, or sponsored by the University of Illinois, and there's nothing for sale. Would we love for this to actually happen? Obviously. All respect to the Kingfisher crowd, too. But, the Otter is funny and, frankly...just better.
- </p>
+    Unofficial fan art created for personal enjoyment. <a href="https://www.reddit.com/r/CFB/comments/aw05ax/illinois_moves_forward_to_make_alma_otter_their/">Alma Otter was someone else's idea years ago</a>.  Not affiliated with, endorsed by, or sponsored by the University of Illinois, and there's nothing for sale. Would we love for this to actually happen? Obviously. All respect to the Kingfisher crowd, too. But, the Otter is funny and, frankly...just better.
+</p>
     <p class="promo">
-      Need a 30 second distraction? Play <a href="https://alrightrankthese.com/">Alright, Rank These</a>,  the daily ranking game.
+      Need a two-minute distraction? Play <a href="https://alrightrankthese.com/">Alright, Rank These</a> - the daily ranking game.
     </p>
   </footer>
 
@@ -253,6 +254,27 @@
     const out = document.getElementById("whyText");
     const shareBtn = document.getElementById("shareBtn");
 
+    function randomIndex(max) {
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(1);
+        window.crypto.getRandomValues(arr);
+        return arr[0] % max;
+      }
+      return Math.floor(Math.random() * max);
+    }
+
+    function buildShuffledDeck() {
+      const copy = [...reasons];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = randomIndex(i + 1);
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      if (copy[copy.length - 1] === lastShown && copy.length > 1) {
+        [copy[0], copy[copy.length - 1]] = [copy[copy.length - 1], copy[0]];
+      }
+      return copy;
+    }
+
     function updateShareLink(reason) {
       const msg = `Alma Otter is inevitable. ${reason} ${pageUrl}`;
       shareBtn.href = `sms:?&body=${encodeURIComponent(msg)}`;
@@ -260,14 +282,7 @@
 
     function nextReason() {
       if (deck.length === 0) {
-        deck = [...reasons];
-        for (let i = deck.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [deck[i], deck[j]] = [deck[j], deck[i]];
-        }
-        if (deck[deck.length - 1] === lastShown && deck.length > 1) {
-          [deck[0], deck[deck.length - 1]] = [deck[deck.length - 1], deck[0]];
-        }
+        deck = buildShuffledDeck();
       }
       const pick = deck.pop();
       lastShown = pick;
@@ -277,6 +292,7 @@
       updateShareLink(pick);
     }
 
+    deck = buildShuffledDeck();
     btn.addEventListener("click", nextReason);
   </script>
 </body>
