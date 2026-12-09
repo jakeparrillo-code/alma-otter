@@ -29,12 +29,12 @@
       background-color: var(--bg);
       color: var(--navy);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: 2.5rem 1.5rem;
+      padding: 1.5rem 1.25rem 1.75rem;
       text-align: center;
     }
 
@@ -44,58 +44,69 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      max-width: 600px;
+      max-width: 680px;
       width: 100%;
     }
 
     .logo-wrap {
       width: 100%;
-      max-width: 440px; /* Made significantly larger */
-      margin-bottom: 2rem;
+      max-width: 480px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
     }
 
     .logo-wrap img {
-      width: 100%;
+      width: 156%;
+      max-width: none;
+      margin-left: -28%;
       height: auto;
       display: block;
     }
 
     h1 {
-      font-size: clamp(2.1rem, 6vw, 3rem); /* Emphasized headline */
+      font-size: clamp(2.15rem, 6.5vw, 3.1rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.15;
+      line-height: 1.12;
       color: var(--navy);
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .subhead {
-      font-size: 1.15rem;
+      font-size: clamp(1.05rem, 3.8vw, 1.2rem);
       font-weight: 500;
-      line-height: 1.5;
+      line-height: 1.45;
       color: var(--navy);
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.35rem;
     }
 
     .standing {
-      font-size: 1.15rem;
+      font-size: clamp(1.05rem, 3.8vw, 1.2rem);
       font-weight: 500;
       color: var(--navy);
-      margin-bottom: 2rem;
+    }
+
+    footer {
+      width: 100%;
+      max-width: 500px;
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.15rem;
     }
 
     .disclaimer {
       font-size: 0.8rem;
       line-height: 1.5;
       color: var(--muted);
-      max-width: 440px;
       border-top: 1px solid rgba(19, 41, 75, 0.12);
-      padding-top: 1.25rem;
+      padding-top: 1.15rem;
     }
 
-    footer {
-      margin-top: 3rem;
+    .promo {
       font-size: 0.85rem;
+      line-height: 1.4;
       color: var(--muted);
     }
 
@@ -119,13 +130,15 @@
     <h1>Alma Otter is Inevitable.</h1>
     <p class="subhead">Mid-century varsity energy. Semi-aquatic grit.</p>
     <p class="standing">Zero official standing.</p>
-    <p class="disclaimer">
-      Unofficial fan art created for personal enjoyment. Not affiliated with, endorsed by, or sponsored by the University of Illinois, and not for sale. Would I love for this to actually happen? Obviously. All respect to the Kingfisher crowd, too. But, the Otter is funny and, frankly...just better.
-    </p>
   </main>
 
   <footer>
-    Need a two-minute distraction? Play <a href="https://alrightrankthese.com/">Alright, Rank These</a> - the daily ranking game.
+    <p class="disclaimer">
+      Unofficial fan art created for personal enjoyment. Not affiliated with, endorsed by, or sponsored by the University of Illinois, and not for sale. Would I love for this to actually happen? Obviously. All respect to the Kingfisher crowd, too. But, the Otter is funny and, frankly...just better.
+    </p>
+    <p class="promo">
+      Need a two-minute distraction? Play <a href="https://alrightrankthese.com/">Alright, Rank These</a> - the daily ranking game.
+    </p>
   </footer>
 </body>
 </html>
